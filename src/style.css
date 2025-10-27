@@ -1,0 +1,71 @@
+:root {
+  --primary: #00f3ff;
+  --secondary: #ff00e5;
+  --dark: #0a0a1a;
+  --light: #e0e0ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; padding:0;
+  background: linear-gradient(135deg,#0a0a1a 0%, #1a1a3a 100%);
+  color:var(--light);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-height:100vh;
+  display:flex; justify-content:center; align-items:center;
+}
+.finder-container {
+  width:90%; max-width:900px; padding:30px;
+  background: rgba(10,10,26,0.7); border-radius:20px;
+  border:1px solid rgba(255,255,255,0.06);
+}
+.search-box { display:flex; gap:12px; margin-bottom:20px; }
+input {
+  flex:1; padding:12px 16px; border-radius:30px; border:1px solid rgba(0,243,255,0.2);
+  background: rgba(255,255,255,0.03); color:var(--light);
+}
+button#searchBtn {
+  padding:10px 18px; border-radius:30px; border:none; cursor:pointer;
+  background: linear-gradient(135deg,var(--primary),var(--secondary));
+  color:#071021; font-weight:700;
+}
+#result {
+  min-height:200px; padding:16px; border-radius:12px;
+  background: rgba(255,255,255,0.02);
+}
+#result.loading::after {
+  content: ""; width:40px; height:40px; border:3px solid rgba(255,255,255,0.08);
+  border-top:3px solid var(--primary); border-radius:50%; display:block;
+  margin: 24px auto; animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.pokemon-card { display:flex; gap:16px; align-items:center; }
+.pokemon-img { width:120px; height:120px; image-rendering:pixelated;}
+.pokemon-info h2 { margin:0 0 6px 0; }
+
+h1 {
+  text-align: center;
+  color: var(--primary);
+  text-shadow: 0 0 10px var(--secondary);
+}
+
+
+.pokemon-card {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s ease;
+}
+
+.pokemon-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+.pokemon-card:hover {
+  box-shadow: 0 0 15px rgba(255,255,255,0.1);
+  transform: scale(1.02);
+  transition: all 0.2s ease;
+}
